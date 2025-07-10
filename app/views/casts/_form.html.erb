@@ -1,0 +1,21 @@
+<%= form_with model: cast do |f| %>
+  <fieldset class="fieldset mb-4">
+    <legend class="fieldset-legend">Cast Name</legend>
+    <%= f.text_field :name, class: "input input-primary" %>
+    <% if @cast.errors[:name].any? %>
+      <p class="label text-error"><%= @cast.errors[:name].to_sentence %></p>
+    <% end %>
+  </fieldset>
+
+  <fieldset class="fieldset mb-4">
+    <legend class="fieldset-legend">Prompt</legend>
+    <%= f.text_area :prompt, rows: 4, class: "textarea textarea-primary" %>
+    <% if @cast.errors[:prompt].any? %>
+      <p class="label text-error"><%= @cast.errors[:prompt].to_sentence %></p>
+    <% end %>
+  </fieldset>
+
+  <div class="mb-4">
+    <%= f.submit "Create Cast", class: "btn btn-primary" %>
+  </div>
+<% end %>

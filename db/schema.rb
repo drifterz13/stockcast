@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_07_144057) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_10_123416) do
+  create_table "casts", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "prompt", null: false
+    t.text "generated_cast"
+    t.integer "status", default: 0
+    t.string "url"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"

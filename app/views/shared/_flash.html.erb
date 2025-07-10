@@ -1,10 +1,10 @@
-<div class="fixed bottom-4 right-4" data-controller="flash">
-  <% flash.each do |type, msg| %>
+<% flash.each do |type, msg| %>
+  <div class="fixed bottom-4 right-4" data-controller="flash">
     <%= content_tag :p, 
       data: { action: "transitionend->flash#remove", flash_target: "alert" },
       id: "alert", 
       class: ["alert transition-all duration-500 opacity-0 ease-in-out", { "alert-error": type == "alert", "alert-info": type == "info" }] do %>
       <%= msg %>
     <% end %>
-  <% end %>
-</div>
+  </div>
+<% end %>

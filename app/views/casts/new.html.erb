@@ -1,0 +1,7 @@
+<div class="container">
+  <h1 class="font-bold text-4xl">Create new cast</h1>
+
+  <%= turbo_frame_tag dom_id(@cast) do %>
+    <%= render "form", cast: @cast %>
+  <% end %>
+</div>

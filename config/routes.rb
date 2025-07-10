@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :casts
+
   get "login" => "sessions#new", as: :login
   post "login" => "sessions#create", as: :login_post
 
@@ -17,5 +19,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "casts#index"
 end
