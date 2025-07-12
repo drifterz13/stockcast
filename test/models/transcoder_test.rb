@@ -12,8 +12,8 @@ class TranscoderTest < ActiveJob::TestCase
     b64_file = File.open("test/fixtures/files/audio.b64")
     out = "tmp/test.wav"
 
-    transcoder = Transcoder.new(data: b64_file.read, out:)
-    transcoder.transcode
+    transcoder = Transcoder.new
+    transcoder.transcode(data: b64_file.read, out:)
 
     assert File.exist?(out), true
   end

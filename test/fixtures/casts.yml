@@ -4,10 +4,8 @@ one:
   name: MyString
   prompt: MyText
   status: 1
-  url: MyString
 
 two:
   name: MyString
   prompt: MyText
   status: 1
-  url: MyString
