@@ -1,3 +1,12 @@
+GIT
+  remote: https://github.com/instructure/ruby-ffmpeg
+  revision: 87d5af53463ffdcd5619d4cba7237b50d20c5e9f
+  specs:
+    ffmpeg (8.0.0)
+      logger (~> 1.6)
+      multi_json (~> 1.8)
+      shellwords (~> 0.2)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -166,6 +175,7 @@ GEM
     mini_mime (1.1.5)
     minitest (5.25.5)
     msgpack (1.8.0)
+    multi_json (1.16.0)
     net-http (0.6.0)
       uri
     net-imap (0.5.9)
@@ -305,6 +315,7 @@ GEM
       rexml (~> 3.2, >= 3.2.5)
       rubyzip (>= 1.2.2, < 3.0)
       websocket (~> 1.0)
+    shellwords (0.2.2)
     solid_cable (3.0.11)
       actioncable (>= 7.2)
       activejob (>= 7.2)
@@ -403,6 +414,7 @@ DEPENDENCIES
   dotenv
   erb-formatter
   faraday (~> 2.13)
+  ffmpeg!
   importmap-rails
   jbuilder
   kamal

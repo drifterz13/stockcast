@@ -1,5 +1,5 @@
 class Cast < ApplicationRecord
-  enum :status, [:pending, :in_progress, :completed, :failed]
+  enum :status, [ :pending, :in_progress, :completed, :failed ]
 
   validates :name, presence: true, length: { maximum: 255 }
   validates :prompt, presence: true, length: { maximum: 500 }

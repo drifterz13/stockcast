@@ -4,7 +4,7 @@ class CastsControllerTest < ActionDispatch::IntegrationTest
   setup do
     post login_post_url, params: {
                            email_address: users(:one).email_address,
-                           password: "password",
+                           password: "password"
                          }
   end
 

@@ -29,7 +29,9 @@ class GoogleApiClient
       headers: {
         "Content-Type": "application/json",
         "X-goog-api-key": @api_key
-      }
-    )
+      },
+    ) do |f|
+      f.response :json
+    end
   end
 end

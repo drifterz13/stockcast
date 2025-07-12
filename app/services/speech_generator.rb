@@ -1,4 +1,4 @@
-class SpeechGenService
+class SpeechGenerator
   def initialize(client = GoogleApiClient.new)
     @client = client.tts
   end
@@ -8,24 +8,25 @@ class SpeechGenService
       req.body = build_request_body(
         build_prompt(from_text),
       )
+      req.options.timeout = 360 # 6 minutes
     end
 
-    response
+    body = response.body
+    body.dig("candidates", 0, "content", "parts", 0, "inlineData", "data")
   end
 
   private
 
   def build_prompt(text)
     <<~PROMPT
-      Output: Generate audio for a 3-minute finance news podcast
-      Tone: "Upbeat, enthusiastic, and friendly – like a casual chat with a knowledgeable expert."
+      Tone: "Upbeat, enthusiastic, and friendly – like a casual podcast chat with a knowledgeable expert."
       #{text}
     PROMPT
   end
 
   def build_request_body(text)
-   {
-     "contents": [ {
+    {
+      "contents": [ {
         "parts": [ {
           "text": text
         } ]
@@ -35,11 +36,11 @@ class SpeechGenService
         "speechConfig": {
           "voiceConfig": {
             "prebuiltVoiceConfig": {
-              "voiceName": "Kore"
+              "voiceName": "Puck"
             }
           }
         }
       }
-   }.to_json
+    }.to_json
   end
 end
