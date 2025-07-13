@@ -26,7 +26,7 @@ class GoogleSpeechGeneratorTest < ActiveJob::TestCase
     mock_gapi_client.expect(:http_client_for, mock_api_client, ["gemini-2.5-flash-preview-tts:generateContent"])
 
     speech_generator = GoogleSpeechGenerator.new(mock_gapi_client)
-    result = speech_generator.generate("Podcast script for today's weather summarize")
+    result = speech_generator.generate_from("Podcast script for today's weather summarize")
 
     assert_equal result, "Mocked summary test"
     assert mock_api_client.verify

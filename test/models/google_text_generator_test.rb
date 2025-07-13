@@ -27,7 +27,7 @@ class GoogleTextGeneratorTest < ActiveJob::TestCase
     mock_gapi_client.expect(:http_client_for, mock_api_client, ["gemini-2.5-flash:generateContent"])
 
     text_generator = GoogleTextGenerator.new(mock_gapi_client)
-    result = text_generator.generate("Summary of AAPL stock during last 7 days.")
+    result = text_generator.generate_from("Summary of AAPL stock during last 7 days.")
 
     assert_equal result, "Mocked text"
     assert mock_api_client.verify

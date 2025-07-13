@@ -5,9 +5,9 @@ class GoogleSpeechGenerator
     @api_client = api_client
   end
 
-  def generate(from_text)
+  def generate_from(text)
     response = http_client.post do |req|
-      req.body = build_request_body(from_text)
+      req.body = build_request_body(text)
       req.options.timeout = 360 # 6 minutes
     end
 
