@@ -22,7 +22,7 @@ class GoogleSpeechGenerator
 
   def build_prompt(text)
     <<~PROMPT
-      Tone: "Upbeat, enthusiastic, and friendly – like a casual podcast chat with a knowledgeable expert."
+      Upbeat, enthusiastic, and friendly – like a quick casual podcast chat with a knowledgeable expert tone: 
       #{text}
     PROMPT
   end

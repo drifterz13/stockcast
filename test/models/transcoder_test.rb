@@ -8,15 +8,15 @@ class TranscoderTest < ActiveJob::TestCase
   end
 
   def teardown
-    if File.exist? @transcoder.transcoded_file_name
-      File.open(@transcoder.transcoded_file_name, "r") do |file|
+    if File.exist? @transcoder.transcode_file_path
+      File.open(@transcoder.transcode_file_path, "r") do |file|
         file.close()
         File.delete(file)
       end
     end
 
-    if File.exist? @transcoder.pcm_file_name
-      File.open(@transcoder.pcm_file_name, "r") do |file|
+    if File.exist? @transcoder.pcm_file_path
+      File.open(@transcoder.pcm_file_path, "r") do |file|
         file.close()
         File.delete(file)
       end
@@ -26,9 +26,9 @@ class TranscoderTest < ActiveJob::TestCase
   test "should transcode base64 to .wav audio file" do
     transcoder = Transcoder.new @cast
     transcoder.transcode(@audio_data)
-    expected_transcoded_file_name = "tmp/media/cast_#{@cast.id}.wav"
+    expected_transcode_file_path = "tmp/media/cast_#{@cast.id}.wav"
 
-    assert_equal @transcoder.transcoded_file_name, expected_transcoded_file_name
-    assert File.exist?(expected_transcoded_file_name), true
+    assert_equal @transcoder.transcode_file_path, expected_transcode_file_path
+    assert File.exist?(expected_transcode_file_path), true
   end
 end

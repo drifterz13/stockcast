@@ -12,6 +12,6 @@ class Cast < ApplicationRecord
   private
 
   def generate_cast
-    CastGenerateJob.perform_later self
+    CastGenerateJob.perform_later(self)
   end
 end

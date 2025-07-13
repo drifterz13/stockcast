@@ -1,13 +1,10 @@
 class CastsController < ApplicationController
   def index
-    @casts = Cast.find
+    @casts = Cast.all
   end
 
   def new
     @cast = Cast.new
-    # 1. Create from to prompts
-    # 2. Once submiited, generate text for cast.
-    # 3. Generate casst from text.
   end
 
   def create
@@ -31,6 +28,6 @@ class CastsController < ApplicationController
   private
 
   def cast_params
-    params.expect(cast: [ :name, :prompt ])
+    params.expect(cast: [:name, :prompt])
   end
 end

@@ -14,7 +14,7 @@ class Transcoder
       "-ar", "24000",
       "-ac", "1",
       "-i", convert_to_pcm(data),
-      transcoded_file_name,
+      transcode_file_path,
     ]
 
     FFMPEG.ffmpeg_capture3(*command)
@@ -24,12 +24,20 @@ class Transcoder
     "tmp/media"
   end
 
-  def transcoded_file_name
-    "#{tmp_path}/cast_#{@cast.id}.wav"
+  def wav_file_name
+    "cast_#{@cast.id}.wav"
   end
 
   def pcm_file_name
-    "#{tmp_path}/media_#{Time.now.to_i}.pcm"
+    "cast_#{@cast.id}.pcm"
+  end
+
+  def transcode_file_path
+    "#{tmp_path}/#{wav_file_name}"
+  end
+
+  def pcm_file_path
+    "#{tmp_path}/#{pcm_file_name}"
   end
 
   private
@@ -41,9 +49,9 @@ class Transcoder
   end
 
   def convert_to_pcm(data)
-    File.open(pcm_file_name, "wb") do |file|
+    File.open(pcm_file_path, "wb") do |file|
       file.write(Base64.decode64(data))
-      pcm_file_name
+      pcm_file_path
     end
   end
 end

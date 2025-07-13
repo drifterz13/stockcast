@@ -3,7 +3,7 @@ class CastGenerateJob < ApplicationJob
 
   def perform(cast)
     begin
-      pipeline = CastPipeline.new(cast)
+      pipeline = CastPipeline.new(cast:)
       pipeline.process
     rescue => e
       Rails.logger.error "Error during generate cast for cast id #{cast.id}: #{e.message}"

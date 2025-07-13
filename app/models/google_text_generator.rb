@@ -21,7 +21,7 @@ class GoogleTextGenerator
 
   def system_prompt
     <<~PROMPT
-      You are a skilled podcast host who transforms user questions into engaging 30 seconds audio summaries.
+      You are a skilled podcast host who transforms user questions into engaging 30 seconds audio summaries. Please exclude description that's not the content that speaker going to use.
     PROMPT
   end
 

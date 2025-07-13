@@ -1,4 +1,26 @@
-<div>
-  <h1 class="font-bold text-4xl">Casts#index</h1>
-  <%= link_to "Create Cast", new_cast_path, class: "link" %>
-</div>
+<article class="container">
+  <div class="flex justify-between items-center mb-12">
+    <h1 class="font-bold text-4xl">All your casts</h1>
+    <%= link_to "Create Cast", new_cast_path, class: "btn btn-primary" %>
+  </div>
+
+  <section class="my-4 grid grid-cols-3 gap-4">
+    <% @casts.each do |cast| %>
+      <div class="card max-w-sm shadow-lg bg-base-100">
+        <div class="card-body">
+          <span class="card-title"><%= cast.name %></span>
+          <% if cast.audio.attached? %>
+            <figure>
+              <%= audio_tag cast.audio, controls: true, class: "w-full" %>
+            </figure>
+          <% else %>
+            <p class="text-warning">Processing cast...</p>
+          <% end %>
+          <div class="card-actions justify-start mt-4">
+            <%= link_to "View Cast", cast_path(cast), class: "btn btn-outline" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </section>
+</article>
