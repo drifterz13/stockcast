@@ -11,7 +11,7 @@ class CastsController < ApplicationController
     @cast = Cast.new(cast_params)
     respond_to do |format|
       if @cast.save
-        format.html { redirect_to casts_url, status: :created, notice: "Cast is successfully created!" }
+        format.html { redirect_to casts_url, notice: "Cast is successfully created!" }
       else
         format.html { render :new }
         format.turbo_stream do
