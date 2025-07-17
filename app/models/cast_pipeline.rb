@@ -6,6 +6,8 @@ class CastPipeline
 
   def process
     content = @api_client.text_generator.generate_from(@cast.prompt)
+    @cast.update!(summary: content)
+
     audio_data = @api_client.speech_generator.generate_from(content)
     process_transcode(audio_data)
   end

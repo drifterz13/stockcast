@@ -7,6 +7,10 @@ class CastsController < ApplicationController
     @cast = Cast.new
   end
 
+  def show
+    @cast = Cast.find(params[:id])
+  end
+
   def create
     @cast = Cast.new(cast_params)
     respond_to do |format|

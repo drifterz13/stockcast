@@ -8,6 +8,7 @@
 #  name       :string           not null
 #  prompt     :text             not null
 #  status     :integer          default("in_progress")
+#  summary    :text
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #
