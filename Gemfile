@@ -42,7 +42,7 @@ gem "thruster", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
 
-gem "dotenv", groups: [ :development, :test ]
+gem "dotenv", groups: [:development, :test]
 
 gem "ffmpeg", git: "https://github.com/instructure/ruby-ffmpeg"
 
@@ -58,6 +58,8 @@ group :development, :test do
 end
 
 group :development do
+  gem "annotaterb"
+
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
   gem "erb-formatter"
