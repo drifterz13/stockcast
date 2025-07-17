@@ -3,7 +3,7 @@ class CastGenerateJob < ApplicationJob
 
   def perform(cast)
     begin
-      pipeline = CastPipeline.new(cast:, api_client: MockGoogleApiClient.new)
+      pipeline = CastPipeline.new(cast:, api_client: Google::MockApiClient.new)
       pipeline.process
     rescue => e
       Rails.logger.error "Error during generate cast for cast id #{cast.id}: #{e.message}"

@@ -7,10 +7,10 @@ class GoogleSpeechGeneratorTest < ActiveJob::TestCase
       "candidates" => [
         {
           "content" => {
-            "parts" => [{ "inlineData" => { "data" => "Mocked summary test" } }],
-          },
-        },
-      ],
+            "parts" => [ { "inlineData" => { "data" => "Mocked summary test" } } ]
+          }
+        }
+      ]
     }
 
     MockResponse = Struct.new(:body) do
@@ -23,9 +23,9 @@ class GoogleSpeechGeneratorTest < ActiveJob::TestCase
     mock_api_client.expect(:post, MockResponse.new(mock_response_body))
 
     mock_gapi_client = Minitest::Mock.new
-    mock_gapi_client.expect(:http_client_for, mock_api_client, ["gemini-2.5-flash-preview-tts:generateContent"])
+    mock_gapi_client.expect(:http_client_for, mock_api_client, [ "gemini-2.5-flash-preview-tts:generateContent" ])
 
-    speech_generator = GoogleSpeechGenerator.new(mock_gapi_client)
+    speech_generator = Google::SpeechGenerator.new(mock_gapi_client)
     result = speech_generator.generate_from("Podcast script for today's weather summarize")
 
     assert_equal result, "Mocked summary test"

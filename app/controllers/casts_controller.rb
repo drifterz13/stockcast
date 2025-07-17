@@ -32,6 +32,6 @@ class CastsController < ApplicationController
   private
 
   def cast_params
-    params.expect(cast: [:name, :prompt])
+    params.expect(cast: [ :name, :prompt ])
   end
 end

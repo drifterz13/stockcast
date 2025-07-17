@@ -8,10 +8,10 @@ class GoogleTextGeneratorTest < ActiveJob::TestCase
       "candidates" => [
         {
           "content" => {
-            "parts" => [{ "text" => "Mocked text" }],
-          },
-        },
-      ],
+            "parts" => [ { "text" => "Mocked text" } ]
+          }
+        }
+      ]
     }
 
     MockResponse = Struct.new(:body) do
@@ -24,9 +24,9 @@ class GoogleTextGeneratorTest < ActiveJob::TestCase
     mock_api_client.expect(:post, MockResponse.new(mock_response_body))
 
     mock_gapi_client = Minitest::Mock.new
-    mock_gapi_client.expect(:http_client_for, mock_api_client, ["gemini-2.5-flash:generateContent"])
+    mock_gapi_client.expect(:http_client_for, mock_api_client, [ "gemini-2.5-flash:generateContent" ])
 
-    text_generator = GoogleTextGenerator.new(mock_gapi_client)
+    text_generator = Google::TextGenerator.new(mock_gapi_client)
     result = text_generator.generate_from("Summary of AAPL stock during last 7 days.")
 
     assert_equal result, "Mocked text"

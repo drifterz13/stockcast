@@ -1,5 +1,5 @@
 class CastPipeline
-  def initialize(cast:, api_client: GoogleApiClient.new)
+  def initialize(cast:, api_client: Google::ApiClient.new)
     @cast = cast
     @api_client = api_client
   end
@@ -15,6 +15,11 @@ class CastPipeline
   private
 
   def process_transcode(data)
-    AudioTranscodeJob.perform_later(data, cast: @cast)
+    Audio.create_tmp_path
+
+    pcm_filename = "#{Audio::TEMP_PATH}/cast_#{@cast.id}.pcm"
+    Audio.to_pcm(data:, filename: pcm_filename)
+
+    AudioTranscodeJob.perform_later(@cast.id, pcm_filename)
   end
 end

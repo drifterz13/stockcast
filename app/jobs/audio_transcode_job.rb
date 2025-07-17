@@ -1,22 +1,28 @@
 class AudioTranscodeJob < ApplicationJob
   queue_as :default
 
-  def perform(data, cast:)
+  def perform(cast_id, audio_filename)
     begin
-      transcoder = Transcoder.new(cast)
-      transcoder.transcode(data)
+      transcoder = Audio::Transcoder.new
 
-      ActiveRecord::Base::transaction do
+      trancoded_filename = audio_filename.sub(/\.pcm$/, ".wav")
+      transcoder.transcode(
+        from: audio_filename,
+        to: trancoded_filename,
+      )
+
+      cast = Cast.find cast_id
+      ActiveRecord::Base.transaction do
         cast.audio.attach(
-          io: File.open(transcoder.transcode_file_path),
-          filename: transcoder.wav_file_name,
+          io: File.open(trancoded_filename),
+          filename: trancoded_filename,
           content_type: "audio/wav",
         )
         cast.update!(status: Cast.statuses["completed"])
       end
     rescue => e
-      Rails.logger.error "Error during transcoding cast id #{cast.id}: #{e.message}"
-      cast.update!(status: Cast.statuses["failed"])
+      Rails.logger.error "Error during transcoding cast id #{cast_id}: #{e.message}"
+      Cast.update(cast_id, status: Cast.statuses["failed"])
     end
   end
 end

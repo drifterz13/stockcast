@@ -6,10 +6,10 @@ class CastPipelineTest < ActiveJob::TestCase
     @cast = casts(:one)
 
     @mock_text_generator = Minitest::Mock.new
-    @mock_text_generator.expect(:generate_from, "generated text", [@cast.prompt])
+    @mock_text_generator.expect(:generate_from, "generated text", [ @cast.prompt ])
 
     @mock_speech_generator = Minitest::Mock.new
-    @mock_speech_generator.expect(:generate_from, "random_binary", ["generated text"])
+    @mock_speech_generator.expect(:generate_from, "random_binary", [ "generated text" ])
 
     @mock_api_client = Minitest::Mock.new
     @mock_api_client.expect(:text_generator, @mock_text_generator)
