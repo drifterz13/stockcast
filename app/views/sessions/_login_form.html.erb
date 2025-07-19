@@ -1,0 +1,35 @@
+<%= form_with url: login_post_url, class: "max-w-sm", data: { turbo_frame: "_top" } do |form| %>
+  <% unless errors[:message].nil? %>
+    <p class="text-error"><%= errors[:message] %></p>
+  <% end %>
+
+  <fieldset class="fieldset my-5">
+    <legend class="fieldset-legend">Email Address</legend>
+    <%= form.email_field :email_address,
+                     required: true,
+                     autofocus: true,
+                     autocomplete: "username",
+                     placeholder: "Enter your email address",
+                     value: params[:email_address],
+                     class: ["input w-full", { "input-error": !!errors[:message] }] %>
+  </fieldset>
+
+  <fieldset class="fieldset my-5">
+    <legend class="fieldset-legend">Password</legend>
+    <%= form.password_field :password,
+                        required: true,
+                        autocomplete: "current-password",
+                        placeholder: "Enter your password",
+                        maxlength: 72,
+                        class: [
+                          "input w-full",
+                          { "input-error": !!errors[:message] },
+                        ] %>
+  </fieldset>
+
+  <div class="flex flex-col gap-2">
+    <%= form.submit "Sign in", class: "btn btn-primary" %>
+    <%= link_to "Sign up", signup_path, class: "link" %>
+    <%= link_to "Forgot password?", new_password_path, class: "link" %>
+  </div>
+<% end %>
