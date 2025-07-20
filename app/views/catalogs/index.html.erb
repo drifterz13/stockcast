@@ -1,0 +1,19 @@
+<article class="container">
+  <div class="flex justify-between items-center mb-12">
+    <h1 class="font-bold text-4xl">All Catalogs</h1>
+    <%= link_to "Create Catalog", new_catalog_path, class: "btn" %>
+  </div>
+
+  <section class="grid grid-cols-4">
+    <% @catalogs.each do |catalog| %>
+      <div class="card card max-w-sm shadow-lg bg-base-100">
+        <div class="card-body">
+          <div class="card-title"><%= catalog.name %></div>
+          <div class="card-actions">
+            <%= link_to "View Catalog", catalog_casts_path(catalog), class: "btn" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </section>
+</article>

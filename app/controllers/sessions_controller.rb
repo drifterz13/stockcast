@@ -19,7 +19,6 @@ class SessionsController < ApplicationController
             locals: { errors: { message: "Invalid email address or password" } },
           )
         end
-        # redirect_to login_path, alert: "Try another email address or password."
       end
     end
   end

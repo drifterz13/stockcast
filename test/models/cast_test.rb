@@ -6,18 +6,18 @@
 #  name       :string           not null
 #  prompt     :text             not null
 #  status     :integer          default("in_progress")
-#  summary    :text
+#  subtitle   :text
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
-#  cast_id    :integer          not null
+#  catalog_id :integer          not null
 #
 # Indexes
 #
-#  index_casts_on_cast_id  (cast_id)
+#  index_casts_on_catalog_id  (catalog_id)
 #
 # Foreign Keys
 #
-#  cast_id  (cast_id => casts.id)
+#  catalog_id  (catalog_id => catalogs.id)
 #
 require "test_helper"
 

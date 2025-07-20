@@ -1,0 +1,21 @@
+<%= form_with model: catalog, data: { turbo_frame: "_top" } do |f| %>
+  <fieldset class="fieldset mb-4">
+    <legend class="fieldset-legend">Catalog Name</legend>
+    <%= f.text_field :name, class: "input input-primary" %>
+    <% if catalog.errors[:name].any? %>
+      <p class="label text-error"><%= catalog.errors[:name].to_sentence %></p>
+    <% end %>
+  </fieldset>
+
+  <fieldset class="fieldset mb-4">
+    <legend class="fieldset-legend">Description</legend>
+    <%= f.text_area :description, rows: 4, class: "textarea textarea-primary" %>
+    <% if catalog.errors[:description].any? %>
+      <p class="label text-error"><%= catalog.errors[:description].to_sentence %></p>
+    <% end %>
+  </fieldset>
+
+  <div class="mb-4">
+    <%= f.submit "Create Catalog", class: "btn btn-primary" %>
+  </div>
+<% end %>

@@ -1,0 +1,15 @@
+<div class="card max-w-sm shadow-lg bg-base-100">
+  <div class="card-body">
+    <span class="card-title"><%= cast.name %></span>
+    <% if cast.audio.attached? %>
+      <figure>
+        <%= audio_tag cast.audio, controls: true, class: "w-full" %>
+      </figure>
+    <% else %>
+      <p class="text-warning">Processing cast...</p>
+    <% end %>
+    <div class="card-actions justify-start mt-4">
+      <%= link_to "View Cast", catalog_cast_path(catalog, cast), class: "btn btn-outline" %>
+    </div>
+  </div>
+</div>

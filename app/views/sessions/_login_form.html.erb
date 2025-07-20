@@ -29,7 +29,7 @@
 
   <div class="flex flex-col gap-2">
     <%= form.submit "Sign in", class: "btn btn-primary" %>
-    <%= link_to "Sign up", signup_path, class: "link" %>
+    <%= link_to "Sign up", signup_path, class: "link", data: { turbo_frame: "_top" } %>
     <%= link_to "Forgot password?", new_password_path, class: "link" %>
   </div>
 <% end %>
